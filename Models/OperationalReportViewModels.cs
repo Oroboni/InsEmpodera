@@ -16,9 +16,23 @@ public sealed class FirstContactReportViewModel
     public DateTime? DataAte { get; init; }
     public int Total { get; init; }
     public IReadOnlyList<ReportSeriesItem> Series { get; init; } = [];
+    // Uma linha por ficha encontrada: quem é a pessoa e o essencial da ficha.
+    public IReadOnlyList<FirstContactPersonRow> Pessoas { get; init; } = [];
 }
 
 public sealed record ReportSeriesItem(string Label, int Value, decimal Percentage);
+
+public sealed record FirstContactPersonRow(
+    int FichaId,
+    string Nome,
+    string Genero,
+    int? Idade,
+    string? PapelSocial1,
+    string? PapelSocial2,
+    string? EstruturaFamiliar,
+    string? ComoEstabeleceu,
+    DateTime DataContato,
+    string Situacao);
 
 public sealed class ActionsReportViewModel
 {

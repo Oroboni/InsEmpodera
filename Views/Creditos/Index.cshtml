@@ -1,0 +1,43 @@
+@{
+    ViewData["Title"] = "Créditos";
+    var logado = Context.Session.GetString("Email") is not null;
+    Layout = logado ? "_Layout" : "_LoginLayout";
+    ViewData["BodyClass"] = "creditos-publico";
+}
+
+@section Styles {
+    @if (!logado)
+    {
+        <link rel="stylesheet" href="~/lib/fontawesome/css/all.min.css" asp-append-version="true" />
+    }
+    <link rel="stylesheet" href="~/css/parceiros.css" asp-append-version="true" />
+}
+
+<div class="creditos-pagina @(logado ? null : "creditos-pagina-publica")" data-testid="pagina-creditos">
+    <section class="creditos-topo">
+        <img src="@Url.Content("~/images/Logo-empodera.svg")" alt="" class="creditos-topo-marca" aria-hidden="true" />
+        <p class="creditos-sobretitulo">EcoRedes · Sistema de Tratamento Comunitário ECO2</p>
+        <h1>Créditos</h1>
+        <p class="creditos-intro">
+            O EcoRedes foi construído em parceria. Estas são as instituições envolvidas na criação do sistema
+            e na disseminação da metodologia.
+        </p>
+    </section>
+
+    <partial name="_Parceiros" model='"completo"' />
+
+    <section class="creditos-contato" aria-labelledby="creditos-contato-titulo">
+        <span class="creditos-contato-icone" aria-hidden="true"><i class="fa-solid fa-envelope"></i></span>
+        <div>
+            <h2 id="creditos-contato-titulo">Contato</h2>
+            <a href="mailto:@Empodera.Services.Creditos.EmailContato" class="creditos-contato-email">@Empodera.Services.Creditos.EmailContato</a>
+        </div>
+    </section>
+
+    @if (!logado)
+    {
+        <a asp-controller="Account" asp-action="Index" class="creditos-voltar">
+            <i class="fa-solid fa-arrow-left"></i> Voltar ao login
+        </a>
+    }
+</div>

@@ -335,18 +335,29 @@ public class AtoresController : Controller
     // Ator relacionado sem Id é procurado pelo nome na comunidade informada; se não existir, é criado nela.
     // Os vínculos usam as entidades (e não só o Id) porque o Id de um ator novo só existe depois de salvo
     // (AUTO_INCREMENT): o EF preenche as chaves estrangeiras ao gravar.
+    // Rede Subjetiva (relações de confiança) só aceita quem está na Rede Primária do mesmo envio, e o tipo
+    // de relação vem da Rede Primária (não é digitado de novo). Vínculos subjetivos antigos, gravados antes
+    // dessa regra, são mantidos como estão para não apagar dados sem aviso.
     private async Task SincronizarRedesAsync(Atores principal, List<RedeVinculoInput>? redes, int usuarioId)
     {
+        var subjetivosAntigos = new HashSet<int>();
         if (principal.IdAtores != 0)
         {
             var existentes = await _context.RedesPrimarias.Where(r => r.FkIdAtorPrincipal == principal.IdAtores).ToListAsync();
+            var primariosAntigos = existentes.Where(r => r.TipoRede == TiposRede.Primaria).Select(r => r.FkIdAtorRelacionados).ToHashSet();
+            subjetivosAntigos = existentes
+                .Where(r => r.TipoRede == TiposRede.Subjetiva && !primariosAntigos.Contains(r.FkIdAtorRelacionados))
+                .Select(r => r.FkIdAtorRelacionados).ToHashSet();
             _context.RedesPrimarias.RemoveRange(existentes);
         }
 
         var novosAtores = new Dictionary<(int, string), Atores>();
         var vinculados = new HashSet<(string, object)>();
+        var relacaoNaPrimaria = new Dictionary<object, string>();
 
-        foreach (var rede in redes ?? [])
+        // A Rede Primária é processada primeiro: a Subjetiva depende dela.
+        var ordenadas = (redes ?? []).OrderBy(r => r.TipoRede == TiposRede.Subjetiva ? 1 : 0).ToList();
+        foreach (var rede in ordenadas)
         {
             var tipoRelacao = rede.TipoRelacao?.Trim() ?? string.Empty;
             if (!TiposRede.EhValido(rede.TipoRede) || tipoRelacao.Length is 0 or > 100)
@@ -397,8 +408,17 @@ public class AtoresController : Controller
                 chave = relacionado;
             else
                 continue;
+            if (rede.TipoRede == TiposRede.Subjetiva)
+            {
+                if (relacaoNaPrimaria.TryGetValue(chave, out var relacaoPrimaria))
+                    tipoRelacao = relacaoPrimaria;
+                else if (!(chave is int antigo && subjetivosAntigos.Contains(antigo)))
+                    continue;
+            }
             if (!vinculados.Add((rede.TipoRede, chave)))
                 continue;
+            if (rede.TipoRede == TiposRede.Primaria)
+                relacaoNaPrimaria[chave] = tipoRelacao;
 
             var vinculo = new RedePrimaria
             {

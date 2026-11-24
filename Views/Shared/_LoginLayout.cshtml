@@ -35,7 +35,7 @@
     @await RenderSectionAsync("Styles", required: false)
     <script src="~/js/localization.js" asp-append-version="true" defer></script>
 </head>
-<body class="login-body">
+<body class="login-body @ViewData["BodyClass"]">
     @{
         var eIngles = currentCulture.StartsWith("en", StringComparison.OrdinalIgnoreCase);
         var eEspanhol = currentCulture.StartsWith("es", StringComparison.OrdinalIgnoreCase);

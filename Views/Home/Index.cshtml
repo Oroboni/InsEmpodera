@@ -129,4 +129,20 @@
             </div>
         </section>
     </div>
+
+    <!-- Realização e parceiros -->
+    <section class="home-panel home-parceiros" aria-labelledby="parceiros-title">
+        <header class="home-panel-header">
+            <div>
+                <h2 id="parceiros-title">Realização e parceiros</h2>
+                <p>Instituições envolvidas no EcoRedes.</p>
+            </div>
+            <a asp-controller="Creditos" asp-action="Index" class="home-panel-link">Créditos <i class="fa-solid fa-arrow-right"></i></a>
+        </header>
+        <partial name="_Parceiros" model='"painel"' />
+    </section>
 </div>
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/parceiros.css" asp-append-version="true" />
+}

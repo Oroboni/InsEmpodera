@@ -1,0 +1,48 @@
+@model string
+@*
+    Logos e créditos do EcoRedes (Services/Creditos.cs).
+    Modelo: "faixa" (login), "painel" (tela inicial) ou "completo" (página Créditos).
+*@
+@{
+    var variante = Model ?? "faixa";
+    string Src(Empodera.Services.Creditos.Logo logo) => Url.Content($"~/images/parceiros/{logo.Arquivo}");
+}
+@if (variante == "faixa")
+{
+    <footer class="parceiros-faixa" aria-label="Realização e parceiros">
+        @foreach (var grupo in Empodera.Services.Creditos.Grupos)
+        {
+            <div class="parceiros-faixa-grupo" title="@grupo.Papel: @grupo.Descricao">
+                <span class="parceiros-papel">@grupo.PapelCurto</span>
+                <div class="parceiros-logos">
+                    @foreach (var logo in grupo.Logos)
+                    {
+                        <img src="@Src(logo)" alt="@logo.Nome" class="parceiro-logo parceiro-@logo.Formato" loading="lazy" decoding="async" />
+                    }
+                </div>
+            </div>
+        }
+    </footer>
+    <a class="parceiros-faixa-link" asp-controller="Creditos" asp-action="Index">Créditos e contato</a>
+}
+else
+{
+    <div class="parceiros-grade @(variante == "completo" ? "parceiros-grade-completa" : null)">
+        @foreach (var grupo in Empodera.Services.Creditos.Grupos)
+        {
+            <article class="parceiros-cartao">
+                <header>
+                    <span class="parceiros-icone" aria-hidden="true"><i class="fa-solid @grupo.Icone"></i></span>
+                    <h3 class="parceiros-papel">@grupo.Papel</h3>
+                </header>
+                <div class="parceiros-logos">
+                    @foreach (var logo in grupo.Logos)
+                    {
+                        <img src="@Src(logo)" alt="@logo.Nome" class="parceiro-logo parceiro-@logo.Formato" loading="lazy" decoding="async" />
+                    }
+                </div>
+                <p class="parceiros-descricao">@grupo.Descricao</p>
+            </article>
+        }
+    </div>
+}

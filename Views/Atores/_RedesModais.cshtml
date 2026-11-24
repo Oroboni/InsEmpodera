@@ -105,3 +105,38 @@
         </div>
     </form>
 </div>
+
+@* Rede Subjetiva: escolhe, clicando nos nomes, quem já está na Rede Primária (o tipo de relação vem de lá). *@
+<div class="modal-overlay redes-modal" id="modalRedeEscolha" role="dialog" aria-modal="true"
+    aria-labelledby="modalRedeEscolhaTitulo" aria-describedby="redesEscolhaDica">
+    <div class="modal-content redes-modal-content">
+        <button type="button" class="redes-modal-fechar" data-redes-voltar aria-label="Fechar">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <h3 class="redes-modal-titulo" id="modalRedeEscolhaTitulo">Adicionar à Rede Subjetiva</h3>
+        <p class="redes-escolha-dica" id="redesEscolhaDica">
+            <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+            A Rede Subjetiva reúne as relações de confiança. Clique nos nomes da Rede Primária que entram nela;
+            o tipo de relação já vem da Rede Primária.
+        </p>
+
+        <div class="redes-escolha-lista" id="redesEscolhaLista" role="group" aria-label="Atores da Rede Primária"></div>
+
+        <div class="redes-escolha-vazio" id="redesEscolhaVazio">
+            <i class="fa-solid fa-people-roof" aria-hidden="true"></i>
+            <p id="redesEscolhaVazioTexto">A Rede Primária ainda está vazia. Cadastre primeiro os atores na Rede Primária.</p>
+            <button type="button" class="wizard-btn btn-next" id="redesIrPrimaria">
+                <i class="fa-solid fa-people-roof"></i> Abrir Rede Primária
+            </button>
+        </div>
+
+        <div class="redes-modal-acoes">
+            <button type="button" class="wizard-btn btn-prev" data-redes-voltar>
+                <i class="fa-solid fa-arrow-left"></i> Voltar
+            </button>
+            <button type="button" class="wizard-btn btn-next" id="redesEscolhaSalvar" disabled>
+                <i class="fa-solid fa-check"></i> <span id="redesEscolhaSalvarTexto">Adicionar</span>
+            </button>
+        </div>
+    </div>
+</div>

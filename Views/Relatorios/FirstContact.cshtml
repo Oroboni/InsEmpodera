@@ -14,6 +14,35 @@
         Model.DataDe, Model.DataAte, Model.Condicao, Model.Resposta, Model.Resultado
     }.Count(valor => valor is not null && valor as string != "");
 
+    // Textos das opções gravadas como código na ficha (mesmos dos filtros acima).
+    var textoEstrutura = new Dictionary<string, string>
+    {
+        ["SemMatrimonio"] = "Companheiro/a sem matrimônio", ["FamiliaNuclear"] = "Família nuclear",
+        ["SemMatrimonioF"] = "Família sem matrimônio formal", ["MoraCFilhos"] = "Mora com filhos/as",
+        ["MoraSozinho"] = "Mora sozinho", ["Outro"] = "Outro"
+    };
+    var textoContato = new Dictionary<string, string>
+    {
+        ["OutrasInstituicoes"] = "Em outras instituições", ["CasaDaPessoa"] = "Na casa da pessoa",
+        ["EstruturaOrganizacao"] = "Na estrutura da organização", ["NaRua"] = "Na rua", ["Outro"] = "Outro",
+        ["PorTelefone"] = "Por telefone"
+    };
+    string Texto(Dictionary<string, string> textos, string? valor) =>
+        string.IsNullOrWhiteSpace(valor) ? "—" : textos.TryGetValue(valor, out var texto) ? texto : valor;
+    string GeneroTag(string genero) => genero switch
+    {
+        "Masculino" => "tag-blue",
+        "Feminino" => "tag-purple",
+        "Transgênero" => "tag-trans",
+        _ => "tag-default"
+    };
+    string SituacaoTag(string situacao) => situacao switch
+    {
+        "Concluída" => "tag-lightgreen",
+        "Abandonada" => "tag-default",
+        _ => "tag-purple"
+    };
+
     IEnumerable<SelectListItem> Opcoes(string? atual, params (string Valor, string Texto)[] itens) =>
         itens.Select(i => new SelectListItem(i.Texto, i.Valor, i.Valor == atual));
 
@@ -144,11 +173,14 @@
             <i class="fa-solid fa-chevron-up indicadores-chevron" aria-hidden="true"></i>
         </button>
         <div class="actions-grid">
-            <div class="action-card stats-card">
+            <a href="#fichas-pessoas" class="action-card stats-card stats-card-link" data-abrir-lista-fichas
+               aria-controls="fichas-pessoas" data-testid="first-contact-open-list"
+               title="Ver quem são as pessoas com ficha de primeiro contato">
                 <span class="card-title">@Model.Total</span>
                 <span class="card-subtitle">Fichas encontradas</span>
+                <span class="stats-card-acao">Ver lista de pessoas <i class="fa-solid fa-arrow-down"></i></span>
                 <div class="card-icons"><i class="fas fa-file-signature"></i></div>
-            </div>
+            </a>
             <div class="action-card stats-card stats-card-purple">
                 <span class="card-title">@Model.Series.Count</span>
                 <span class="card-subtitle">Grupos</span>
@@ -176,5 +208,64 @@
                 }
             </div>
         </div>
+
+        <details class="fichas-pessoas" id="fichas-pessoas" data-testid="first-contact-people">
+            <summary class="section-label">
+                <span>Pessoas com ficha de primeiro contato (@Model.Pessoas.Count)</span>
+                <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </summary>
+            <div class="relatorio-tabela-rsc fichas-pessoas-tabela">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Nome</th>
+                            <th scope="col">Gênero</th>
+                            <th scope="col">Idade</th>
+                            <th scope="col">Papel social</th>
+                            <th scope="col">Estrutura familiar</th>
+                            <th scope="col">Como se estabeleceu</th>
+                            <th scope="col">Data do contato</th>
+                            <th scope="col">Situação</th>
+                            <th scope="col" aria-label="Abrir ficha"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var pessoa in Model.Pessoas)
+                        {
+                            var papeis = string.Join(" · ", new[] { pessoa.PapelSocial1, pessoa.PapelSocial2 }.Where(p => !string.IsNullOrWhiteSpace(p)));
+                            <tr>
+                                <td class="ator">@pessoa.Nome</td>
+                                <td><span class="tag-item @GeneroTag(pessoa.Genero)">@pessoa.Genero</span></td>
+                                <td>@(pessoa.Idade?.ToString() ?? "—")</td>
+                                <td>@(papeis.Length > 0 ? papeis : "—")</td>
+                                <td>@Texto(textoEstrutura, pessoa.EstruturaFamiliar)</td>
+                                <td>@Texto(textoContato, pessoa.ComoEstabeleceu)</td>
+                                <td>@pessoa.DataContato.ToString("dd/MM/yyyy")</td>
+                                <td><span class="tag-item @SituacaoTag(pessoa.Situacao)">@pessoa.Situacao</span></td>
+                                <td class="fichas-pessoas-acao">
+                                    <a asp-controller="FichaPrimeiroContato" asp-action="Edit" asp-route-id="@pessoa.FichaId"
+                                       class="btn-eye" title="Abrir a ficha de @pessoa.Nome" aria-label="Abrir a ficha de @pessoa.Nome">
+                                        <i class="fa-solid fa-eye"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </details>
     }
 </div>
+
+@section Scripts {
+    <script>
+        // "Fichas encontradas" abre a lista de pessoas e rola até ela.
+        (() => {
+            const lista = document.getElementById("fichas-pessoas");
+            if (!lista) return;
+            const abrir = () => { lista.open = true; lista.scrollIntoView({ behavior: "smooth", block: "start" }); };
+            document.querySelector("[data-abrir-lista-fichas]")?.addEventListener("click", e => { e.preventDefault(); abrir(); });
+            if (location.hash === "#fichas-pessoas") abrir();
+        })();
+    </script>
+}

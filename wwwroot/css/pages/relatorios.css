@@ -222,3 +222,41 @@
     border-bottom: 0;
 }
 .relatorio-tabela-rsc td:nth-child(-n+2) { white-space: nowrap; }
+
+/* ===== Fichas de 1º contato: "Fichas encontradas" abre a lista de pessoas ===== */
+a.stats-card-link { text-decoration: none; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; }
+a.stats-card-link:hover,
+a.stats-card-link:focus-visible { transform: translateY(-3px); box-shadow: var(--shadow-lg, 0 10px 24px rgba(0,0,0,.15)); color: #fff; }
+a.stats-card-link:focus-visible { outline: 3px solid rgb(var(--color-primary-rgb) / .35); outline-offset: 3px; }
+.stats-card-acao {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    margin-top: .5rem;
+    padding: .2rem .7rem;
+    border-radius: 999px;
+    background: rgb(255 255 255 / .2);
+    color: #fff;
+    font-size: .78rem;
+    font-weight: var(--font-weight-semibold);
+}
+.fichas-pessoas { margin-top: var(--space-6, 1.5rem); scroll-margin-top: 90px; }
+.fichas-pessoas > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    cursor: pointer;
+    list-style: none;
+}
+.fichas-pessoas > summary::-webkit-details-marker { display: none; }
+.fichas-pessoas > summary i { transition: transform .2s ease; }
+.fichas-pessoas[open] > summary i { transform: rotate(180deg); }
+.fichas-pessoas-tabela { margin-top: .75rem; }
+.fichas-pessoas-tabela td.ator { white-space: normal; min-width: 180px; }
+.fichas-pessoas-acao { width: 56px; text-align: center; }
+.fichas-pessoas-tabela table { min-width: 820px; }
+.fichas-pessoas-tabela th,
+.fichas-pessoas-tabela td { padding-left: .75rem; padding-right: .75rem; }
+.fichas-pessoas-tabela th { white-space: normal; }
+.fichas-pessoas-tabela td:nth-child(2) { white-space: nowrap; }

@@ -12,6 +12,7 @@
         <div class="circle circle-6"></div>
     </div>
 
+    <div class="login-pilha">
     <main class="container-geral">
         
         <section class="painel-info">
@@ -70,6 +71,13 @@
         </section>
 
     </main>
+
+    <partial name="_Parceiros" model='"faixa"' />
+    </div>
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/parceiros.css" asp-append-version="true" />
+}
 
 @section Scripts {
     <script src="~/js/login.js" asp-append-version="true"></script>

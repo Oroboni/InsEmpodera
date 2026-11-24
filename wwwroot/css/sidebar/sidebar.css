@@ -378,3 +378,42 @@ overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
+
+/* ===== Menu sempre acessível em qualquer altura de tela (zoom, notebook, janela baixa) =====
+   Os itens acompanham a altura disponível; se ainda assim não couberem, o menu rola
+   em vez de esconder as últimas opções (Ajuda, Créditos, Configurações, Logout). */
+.section-1 {
+    height: 100vh;
+    height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
+}
+
+.section-1::-webkit-scrollbar { width: 6px; }
+.section-1::-webkit-scrollbar-track { background: transparent; }
+.section-1::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.35); border-radius: 3px; }
+
+.section-1 > ul {
+    flex: 1 0 auto;
+}
+
+.section-1 > ul:last-child {
+    flex: 0 0 auto;
+}
+
+/* Os itens crescem para ocupar a altura do menu (sem espaço vazio) até 60px;
+   abaixo do mínimo não encolhem: aí o menu rola. */
+.section-1 li {
+    flex: 1 0 auto;
+    min-height: clamp(30px, 4.4vh, 46px);
+    max-height: 60px;
+}
+
+@media (max-height: 699px) {
+    .section-1 li { min-height: 30px; }
+    .section-1 li a,
+    .section-1 .sidebar-logout-button { padding-top: 0.3rem; padding-bottom: 0.3rem; }
+}

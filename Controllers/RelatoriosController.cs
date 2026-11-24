@@ -162,7 +162,22 @@ public class RelatoriosController : BaseController
             DataDe = dataDe,
             DataAte = dataAte,
             Total = records.Count,
-            Series = grouped
+            Series = grouped,
+            Pessoas = records
+                .OrderBy(f => f.Ator.Nome)
+                .ThenByDescending(f => f.DtContato)
+                .Select(f => new FirstContactPersonRow(
+                    f.IdFicha,
+                    f.Ator.Nome,
+                    GetFirstContactGroup(f, "genero"),
+                    f.Ator.Idade,
+                    f.Ator.PapelSocial1,
+                    f.Ator.PapelSocial2,
+                    f.EstruFamiliar,
+                    f.CEstabeleceu,
+                    f.DtContato,
+                    GetFirstContactGroup(f, "status")))
+                .ToList()
         });
     }
 

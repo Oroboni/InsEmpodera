@@ -30,7 +30,7 @@ body {
 /* ===== SELETOR DE IDIOMA (login) =====
    Botão translúcido sobre o fundo da marca + menu em cartão. */
 .login-language-switcher {
-    position: fixed;
+    position: absolute; /* rola junto com a página (login com créditos rola no celular) */
     top: 20px;
     right: 24px;
     z-index: 10;

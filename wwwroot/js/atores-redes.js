@@ -1,6 +1,8 @@
 // Rede Primária e Rede Subjetiva da tela de Atores (Views/Atores/_RedesModais.cshtml).
 // Fluxo: botão da rede -> lista (Ator | Tipo de Relação) -> Adicionar -> formulário -> Salvar -> lista.
 // Os vínculos ficam em memória e são enviados junto com o formulário principal como VinculosRede[i].*.
+// Rede Subjetiva (relações de confiança): só entra quem já está na Rede Primária; o usuário clica nos nomes
+// e o tipo de relação vem da Rede Primária, sem ser digitado de novo.
 (function () {
     "use strict";
 
@@ -47,6 +49,12 @@
         const radioOutra = document.getElementById("redesTipoOutra");
         const inpOutra = document.getElementById("redesOutraTexto");
         const erro = document.getElementById("redesErro");
+        const modalEscolha = document.getElementById("modalRedeEscolha");
+        const listaEscolha = document.getElementById("redesEscolhaLista");
+        const vazioEscolha = document.getElementById("redesEscolhaVazio");
+        const btnEscolhaSalvar = document.getElementById("redesEscolhaSalvar");
+        const textoEscolhaSalvar = document.getElementById("redesEscolhaSalvarTexto");
+        const btnIrPrimaria = document.getElementById("redesIrPrimaria");
 
         let tipoAtual = "Primaria";
         let ultimaComunidade = "";
@@ -54,6 +62,12 @@
         let gatilho = null;
 
         comunidades.forEach(c => selComunidade.add(new Option(c.nome, c.id)));
+
+        // Mesmo ator em duas redes: pelo id; vínculo sem id (ator novo) compara pelo nome.
+        const mesmaPessoa = (a, b) => a.atorId || b.atorId
+            ? a.atorId === b.atorId
+            : (a.nome || "").trim().toLowerCase() === (b.nome || "").trim().toLowerCase();
+        const naPrimaria = r => redes.find(p => p.tipoRede === "Primaria" && mesmaPessoa(p, r));
 
         // ---- Campos ocultos enviados com o formulário principal ----
         function campoOculto(nome, valor) {
@@ -86,6 +100,8 @@
             titulo.textContent = NOMES_REDE[tipoAtual];
             corpo.replaceChildren();
             const itens = redes.filter(r => r.tipoRede === tipoAtual);
+            tabela.querySelector("thead th:nth-child(2)").textContent =
+                tipoAtual === "Subjetiva" ? "Tipo de Relação (da Rede Primária)" : "Tipo de Relação";
             itens.forEach(r => {
                 const tr = document.createElement("tr");
                 const tdNome = document.createElement("td");
@@ -99,9 +115,16 @@
                 }
                 const tdTipo = document.createElement("td");
                 tdTipo.textContent = r.tipoRelacao;
+                if (r.tipoRede === "Subjetiva" && !naPrimaria(r)) {
+                    const fora = document.createElement("span");
+                    fora.className = "redes-tag-fora";
+                    fora.textContent = "fora da Rede Primária";
+                    fora.title = "Vínculo antigo: este ator não está na Rede Primária";
+                    tdTipo.append(" ", fora);
+                }
                 const tdAcao = document.createElement("td");
                 tdAcao.className = "redes-col-acao";
-                if (estado.editavel) {
+                if (estado.editavel && r.tipoRede === "Primaria") {
                     const btnEditar = document.createElement("button");
                     btnEditar.type = "button";
                     btnEditar.className = "redes-acao redes-editar";
@@ -109,7 +132,9 @@
                     btnEditar.setAttribute("aria-label", `Editar ${r.nome} na ${NOMES_REDE[tipoAtual]}`);
                     btnEditar.innerHTML = '<i class="fa-solid fa-pen"></i>';
                     btnEditar.addEventListener("click", () => abrirFormulario(r));
-
+                    tdAcao.append(btnEditar);
+                }
+                if (estado.editavel) {
                     const btnRemover = document.createElement("button");
                     btnRemover.type = "button";
                     btnRemover.className = "redes-acao redes-remover";
@@ -118,10 +143,16 @@
                     btnRemover.innerHTML = '<i class="fa-solid fa-trash"></i>';
                     btnRemover.addEventListener("click", () => {
                         redes.splice(redes.indexOf(r), 1);
+                        // Quem sai da Rede Primária sai também da Subjetiva.
+                        if (r.tipoRede === "Primaria") {
+                            for (let i = redes.length - 1; i >= 0; i--) {
+                                if (redes[i].tipoRede === "Subjetiva" && mesmaPessoa(redes[i], r) && !naPrimaria(redes[i])) redes.splice(i, 1);
+                            }
+                        }
                         renderCampos();
                         renderLista();
                     });
-                    tdAcao.append(btnEditar, btnRemover);
+                    tdAcao.append(btnRemover);
                 }
                 tr.append(tdNome, tdTipo, tdAcao);
                 corpo.appendChild(tr);
@@ -129,6 +160,9 @@
             tabela.hidden = itens.length === 0;
             vazio.hidden = itens.length > 0;
             btnAdicionar.hidden = !estado.editavel;
+            btnAdicionar.innerHTML = tipoAtual === "Subjetiva"
+                ? '<i class="fa-solid fa-hand-pointer"></i> Escolher da Rede Primária'
+                : '<i class="fa-solid fa-plus"></i> Adicionar';
             aviso.hidden = estado.editavel;
         }
 
@@ -150,6 +184,7 @@
         }
 
         function fecharTudo() {
+            fechar(modalEscolha);
             fechar(modalForm);
             fechar(modalLista);
             gatilho?.focus();
@@ -158,6 +193,7 @@
         function voltarParaLista() {
             emEdicao = null;
             fechar(modalForm);
+            fechar(modalEscolha);
             abrirLista(tipoAtual);
         }
 
@@ -230,6 +266,80 @@
             canal.addEventListener("message", e => receberAtorCriado(e.data));
         } catch { /* navegador sem BroadcastChannel: postMessage cobre o caso */ }
 
+        // ---- Rede Subjetiva: escolha entre os atores da Rede Primária ----
+        const escolhidos = new Set();
+
+        function renderEscolha() {
+            listaEscolha.replaceChildren();
+            const primaria = redes.filter(r => r.tipoRede === "Primaria");
+            const disponiveis = primaria.filter(p => !redes.some(r => r.tipoRede === "Subjetiva" && mesmaPessoa(r, p)));
+            disponiveis.forEach(p => {
+                const botao = document.createElement("button");
+                botao.type = "button";
+                botao.className = "redes-escolha-item";
+                botao.setAttribute("aria-pressed", escolhidos.has(p) ? "true" : "false");
+                const marca = document.createElement("span");
+                marca.className = "redes-escolha-marca";
+                marca.setAttribute("aria-hidden", "true");
+                marca.innerHTML = '<i class="fa-solid fa-check"></i>';
+                const iniciais = document.createElement("span");
+                iniciais.className = "redes-escolha-avatar";
+                iniciais.setAttribute("aria-hidden", "true");
+                iniciais.textContent = (p.nome || "?").split(/\s+/).filter(Boolean).slice(0, 2).map(x => x[0].toUpperCase()).join("");
+                const textos = document.createElement("span");
+                textos.className = "redes-escolha-texto";
+                const nome = document.createElement("strong");
+                nome.textContent = p.nome;
+                const relacao = document.createElement("small");
+                relacao.textContent = p.tipoRelacao;
+                textos.append(nome, relacao);
+                botao.append(iniciais, textos, marca);
+                botao.addEventListener("click", () => {
+                    if (escolhidos.has(p)) escolhidos.delete(p); else escolhidos.add(p);
+                    botao.setAttribute("aria-pressed", escolhidos.has(p) ? "true" : "false");
+                    atualizarBotaoEscolha();
+                });
+                listaEscolha.appendChild(botao);
+            });
+            listaEscolha.hidden = disponiveis.length === 0;
+            vazioEscolha.hidden = disponiveis.length > 0;
+            document.getElementById("redesEscolhaVazioTexto").textContent = primaria.length === 0
+                ? "A Rede Primária ainda está vazia. Cadastre primeiro os atores na Rede Primária."
+                : "Todos os atores da Rede Primária já estão na Rede Subjetiva.";
+            btnIrPrimaria.hidden = primaria.length > 0;
+            atualizarBotaoEscolha();
+        }
+
+        function atualizarBotaoEscolha() {
+            btnEscolhaSalvar.disabled = escolhidos.size === 0;
+            textoEscolhaSalvar.textContent = escolhidos.size > 1 ? `Adicionar ${escolhidos.size} atores`
+                : escolhidos.size === 1 ? "Adicionar 1 ator" : "Adicionar";
+        }
+
+        function abrirEscolha() {
+            escolhidos.clear();
+            renderEscolha();
+            fechar(modalLista);
+            abrir(modalEscolha, listaEscolha.querySelector("button") || btnIrPrimaria);
+        }
+
+        btnEscolhaSalvar.addEventListener("click", () => {
+            escolhidos.forEach(p => redes.push({
+                tipoRede: "Subjetiva",
+                atorId: p.atorId,
+                nome: p.nome,
+                comunidadeId: p.comunidadeId,
+                tipoRelacao: p.tipoRelacao
+            }));
+            escolhidos.clear();
+            renderCampos();
+            voltarParaLista();
+        });
+        btnIrPrimaria.addEventListener("click", () => {
+            fechar(modalEscolha);
+            abrirLista("Primaria");
+        });
+
         // Sem argumento: adiciona. Com um vínculo: abre o formulário preenchido para editá-lo.
         function abrirFormulario(vinculo) {
             emEdicao = vinculo instanceof Object && redes.includes(vinculo) ? vinculo : null;
@@ -300,8 +410,16 @@
                 comunidadeId: comunidadeId,
                 tipoRelacao: tipoRelacao
             };
-            if (emEdicao) redes.splice(redes.indexOf(emEdicao), 1, vinculo);
-            else redes.push(vinculo);
+            if (emEdicao) {
+                // A Rede Subjetiva acompanha a Primária: mesma pessoa atualiza a relação; outra pessoa sai.
+                redes.filter(r => r.tipoRede === "Subjetiva" && mesmaPessoa(r, emEdicao)).forEach(r => {
+                    if (mesmaPessoa(vinculo, emEdicao)) r.tipoRelacao = vinculo.tipoRelacao;
+                    else redes.splice(redes.indexOf(r), 1);
+                });
+                redes.splice(redes.indexOf(emEdicao), 1, vinculo);
+            } else {
+                redes.push(vinculo);
+            }
             emEdicao = null;
             renderCampos();
             voltarParaLista();
@@ -320,14 +438,16 @@
         document.querySelectorAll("[data-rede-abrir]").forEach(botao => {
             botao.addEventListener("click", () => abrirLista(botao.dataset.redeAbrir, botao));
         });
-        btnAdicionar.addEventListener("click", () => abrirFormulario());
+        btnAdicionar.addEventListener("click", () => tipoAtual === "Subjetiva" ? abrirEscolha() : abrirFormulario());
+        modalEscolha.querySelectorAll("[data-redes-voltar]").forEach(b => b.addEventListener("click", voltarParaLista));
+        modalEscolha.addEventListener("click", e => { if (e.target === modalEscolha) voltarParaLista(); });
         modalLista.querySelectorAll("[data-redes-fechar]").forEach(b => b.addEventListener("click", fecharTudo));
         modalForm.querySelectorAll("[data-redes-voltar]").forEach(b => b.addEventListener("click", voltarParaLista));
         modalLista.addEventListener("click", e => { if (e.target === modalLista) fecharTudo(); });
         modalForm.addEventListener("click", e => { if (e.target === modalForm) voltarParaLista(); });
         document.addEventListener("keydown", e => {
             if (e.key !== "Escape") return;
-            if (modalForm.classList.contains("active")) voltarParaLista();
+            if (modalForm.classList.contains("active") || modalEscolha.classList.contains("active")) voltarParaLista();
             else if (modalLista.classList.contains("active")) fecharTudo();
         });
 

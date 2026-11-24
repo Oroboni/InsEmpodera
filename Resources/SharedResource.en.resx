@@ -595,4 +595,148 @@
     <value>Cancel editing</value>
     <comment>Source: Cancelar edição</comment>
   </data>
+  <data name='Ui_9e6baeea2ae1098f' xml:space='preserve'>
+    <value>Organized by</value>
+    <comment>Source: Realização</comment>
+  </data>
+  <data name='Ui_c36c2f69fb8b507f' xml:space='preserve'>
+    <value>Development</value>
+    <comment>Source: Desenvolvimento</comment>
+  </data>
+  <data name='Ui_815441916f7ac894' xml:space='preserve'>
+    <value>Data collection</value>
+    <comment>Source: Coleta de dados</comment>
+  </data>
+  <data name='Ui_023d53035c9a2913' xml:space='preserve'>
+    <value>Support</value>
+    <comment>Source: Apoio</comment>
+  </data>
+  <data name='Ui_3c59497ef8dca83f' xml:space='preserve'>
+    <value>EcoRedes system development</value>
+    <comment>Source: Desenvolvimento do sistema EcoRedes</comment>
+  </data>
+  <data name='Ui_3574936963a2c9e7' xml:space='preserve'>
+    <value>Collaboration in data collection</value>
+    <comment>Source: Colaboração na Coleta de Dados</comment>
+  </data>
+  <data name='Ui_39d5c94318be7fbc' xml:space='preserve'>
+    <value>Support in disseminating the methodology</value>
+    <comment>Source: Apoio na Disseminação da Metodologia</comment>
+  </data>
+  <data name='Ui_62ed538849e7fe06' xml:space='preserve'>
+    <value>Instituto Empodera and RAISSS Latin America Network</value>
+    <comment>Source: Instituto Empodera e Rede RAISSS América Latina</comment>
+  </data>
+  <data name='Ui_9f8b6ccdf1bebdec' xml:space='preserve'>
+    <value>UniFacens Extension Office</value>
+    <comment>Source: Coordenadoria de Extensão UniFacens</comment>
+  </data>
+  <data name='Ui_530aefae8ab81755' xml:space='preserve'>
+    <value>COPOLAD III, “Funded by the European Union”</value>
+    <comment>Source: COPOLAD III, “Financiado pela União Europeia”</comment>
+  </data>
+  <data name='Ui_918ad9256fe7f025' xml:space='preserve'>
+    <value>Credits and contact</value>
+    <comment>Source: Créditos e contato</comment>
+  </data>
+  <data name='Ui_49076adae25cec04' xml:space='preserve'>
+    <value>Credits</value>
+    <comment>Source: Créditos</comment>
+  </data>
+  <data name='Ui_23cc40e8a5b883b8' xml:space='preserve'>
+    <value>Organizers and partners</value>
+    <comment>Source: Realização e parceiros</comment>
+  </data>
+  <data name='Ui_4cdd1e63800791d8' xml:space='preserve'>
+    <value>Institutions involved in EcoRedes.</value>
+    <comment>Source: Instituições envolvidas no EcoRedes.</comment>
+  </data>
+  <data name='Ui_ab3129cb97ce46c8' xml:space='preserve'>
+    <value>EcoRedes was built in partnership. These are the institutions involved in creating the system and disseminating the methodology.</value>
+    <comment>Source: O EcoRedes foi construído em parceria. Estas são as instituições envolvidas na criação do sistema e na disseminação da metodologia.</comment>
+  </data>
+  <data name='Ui_28594e2a878cd767' xml:space='preserve'>
+    <value>Contact</value>
+    <comment>Source: Contato</comment>
+  </data>
+  <data name='Ui_0fe6598d4da8d7b9' xml:space='preserve'>
+    <value>Back to login</value>
+    <comment>Source: Voltar ao login</comment>
+  </data>
+  <data name='Ui_7ca9809e4793890d' xml:space='preserve'>
+    <value>Add to Subjective Network</value>
+    <comment>Source: Adicionar à Rede Subjetiva</comment>
+  </data>
+  <data name='Ui_2829ead6cd7127e0' xml:space='preserve'>
+    <value>The Subjective Network gathers trust relationships. Click the Primary Network names that belong to it; the relationship type comes from the Primary Network.</value>
+    <comment>Source: A Rede Subjetiva reúne as relações de confiança. Clique nos nomes da Rede Primária que entram nela; o tipo de relação já vem da Rede Primária.</comment>
+  </data>
+  <data name='Ui_cf17a4d4c5dfca82' xml:space='preserve'>
+    <value>The Primary Network is still empty. First add the actors to the Primary Network.</value>
+    <comment>Source: A Rede Primária ainda está vazia. Cadastre primeiro os atores na Rede Primária.</comment>
+  </data>
+  <data name='Ui_fe327d1b90a5f9dc' xml:space='preserve'>
+    <value>All Primary Network actors are already in the Subjective Network.</value>
+    <comment>Source: Todos os atores da Rede Primária já estão na Rede Subjetiva.</comment>
+  </data>
+  <data name='Ui_f5abc6e366550204' xml:space='preserve'>
+    <value>Open Primary Network</value>
+    <comment>Source: Abrir Rede Primária</comment>
+  </data>
+  <data name='Ui_ecc5dd87f2fd2a99' xml:space='preserve'>
+    <value>Choose from Primary Network</value>
+    <comment>Source: Escolher da Rede Primária</comment>
+  </data>
+  <data name='Ui_8183d35f0c8c9190' xml:space='preserve'>
+    <value>Relationship type (from Primary Network)</value>
+    <comment>Source: Tipo de Relação (da Rede Primária)</comment>
+  </data>
+  <data name='Ui_c6c8129deff12cab' xml:space='preserve'>
+    <value>not in Primary Network</value>
+    <comment>Source: fora da Rede Primária</comment>
+  </data>
+  <data name='Ui_7c44bcf2552e8ef3' xml:space='preserve'>
+    <value>Primary Network actors</value>
+    <comment>Source: Atores da Rede Primária</comment>
+  </data>
+  <data name='Ui_cd1c1046b929815c' xml:space='preserve'>
+    <value>Add 1 actor</value>
+    <comment>Source: Adicionar 1 ator</comment>
+  </data>
+  <data name='Ui_a403b9a56db2a5e5' xml:space='preserve'>
+    <value>See list of people</value>
+    <comment>Source: Ver lista de pessoas</comment>
+  </data>
+  <data name='Ui_28551e1d9754ed29' xml:space='preserve'>
+    <value>See who the people with a first contact form are</value>
+    <comment>Source: Ver quem são as pessoas com ficha de primeiro contato</comment>
+  </data>
+  <data name='Ui_032bad8645d2e97c' xml:space='preserve'>
+    <value>People with a first contact form</value>
+    <comment>Source: Pessoas com ficha de primeiro contato</comment>
+  </data>
+  <data name='Ui_a4e48a92cde47a5f' xml:space='preserve'>
+    <value>Social role</value>
+    <comment>Source: Papel social</comment>
+  </data>
+  <data name='Ui_d2ed96be1048ef09' xml:space='preserve'>
+    <value>How it was established</value>
+    <comment>Source: Como se estabeleceu</comment>
+  </data>
+  <data name='Ui_233e869eae9bda90' xml:space='preserve'>
+    <value>Contact date</value>
+    <comment>Source: Data do contato</comment>
+  </data>
+  <data name='Ui_cf7d46ded085ce31' xml:space='preserve'>
+    <value>Status</value>
+    <comment>Source: Situação</comment>
+  </data>
+  <data name='Ui_7d896165955066e2' xml:space='preserve'>
+    <value>Open form</value>
+    <comment>Source: Abrir ficha</comment>
+  </data>
+  <data name='Ui_beb02e2f4f070390' xml:space='preserve'>
+    <value>In Actors, open the actor and click Primary Network. Use Add, choose the community, the actor and the relationship type. If the person is not registered yet, use Register new actor: when saved, they come back selected. In the Subjective Network (trust relationships), use Choose from Primary Network and click the names: only people already in the Primary Network can be added, with the same relationship type. Links are saved when the actor is saved.</value>
+    <comment>Source: Em Atores, abra o ator e clique em Rede Primária. Use Adicionar, escolha a comunidade, o ator e o tipo de relação. Se a pessoa ainda não estiver cadastrada, use Cadastrar novo ator: ao salvar, ela volta selecionada. Na Rede Subjetiva (relações de confiança), use Escolher da Rede Primária e clique nos nomes: só entra quem já está na Rede Primária, com o mesmo tipo de relação. Os vínculos são gravados quando o ator é salvo.</comment>
+  </data>
 </root>

@@ -595,4 +595,148 @@
     <value>Cancelar edición</value>
     <comment>Source: Cancelar edição</comment>
   </data>
+  <data name='Ui_9e6baeea2ae1098f' xml:space='preserve'>
+    <value>Realización</value>
+    <comment>Source: Realização</comment>
+  </data>
+  <data name='Ui_c36c2f69fb8b507f' xml:space='preserve'>
+    <value>Desarrollo</value>
+    <comment>Source: Desenvolvimento</comment>
+  </data>
+  <data name='Ui_815441916f7ac894' xml:space='preserve'>
+    <value>Recolección de datos</value>
+    <comment>Source: Coleta de dados</comment>
+  </data>
+  <data name='Ui_023d53035c9a2913' xml:space='preserve'>
+    <value>Apoyo</value>
+    <comment>Source: Apoio</comment>
+  </data>
+  <data name='Ui_3c59497ef8dca83f' xml:space='preserve'>
+    <value>Desarrollo del sistema EcoRedes</value>
+    <comment>Source: Desenvolvimento do sistema EcoRedes</comment>
+  </data>
+  <data name='Ui_3574936963a2c9e7' xml:space='preserve'>
+    <value>Colaboración en la recolección de datos</value>
+    <comment>Source: Colaboração na Coleta de Dados</comment>
+  </data>
+  <data name='Ui_39d5c94318be7fbc' xml:space='preserve'>
+    <value>Apoyo en la difusión de la metodología</value>
+    <comment>Source: Apoio na Disseminação da Metodologia</comment>
+  </data>
+  <data name='Ui_62ed538849e7fe06' xml:space='preserve'>
+    <value>Instituto Empodera y Red RAISSS América Latina</value>
+    <comment>Source: Instituto Empodera e Rede RAISSS América Latina</comment>
+  </data>
+  <data name='Ui_9f8b6ccdf1bebdec' xml:space='preserve'>
+    <value>Coordinación de Extensión UniFacens</value>
+    <comment>Source: Coordenadoria de Extensão UniFacens</comment>
+  </data>
+  <data name='Ui_530aefae8ab81755' xml:space='preserve'>
+    <value>COPOLAD III, “Financiado por la Unión Europea”</value>
+    <comment>Source: COPOLAD III, “Financiado pela União Europeia”</comment>
+  </data>
+  <data name='Ui_918ad9256fe7f025' xml:space='preserve'>
+    <value>Créditos y contacto</value>
+    <comment>Source: Créditos e contato</comment>
+  </data>
+  <data name='Ui_49076adae25cec04' xml:space='preserve'>
+    <value>Créditos</value>
+    <comment>Source: Créditos</comment>
+  </data>
+  <data name='Ui_23cc40e8a5b883b8' xml:space='preserve'>
+    <value>Realización y socios</value>
+    <comment>Source: Realização e parceiros</comment>
+  </data>
+  <data name='Ui_4cdd1e63800791d8' xml:space='preserve'>
+    <value>Instituciones involucradas en EcoRedes.</value>
+    <comment>Source: Instituições envolvidas no EcoRedes.</comment>
+  </data>
+  <data name='Ui_ab3129cb97ce46c8' xml:space='preserve'>
+    <value>EcoRedes fue construido en colaboración. Estas son las instituciones involucradas en la creación del sistema y en la difusión de la metodología.</value>
+    <comment>Source: O EcoRedes foi construído em parceria. Estas são as instituições envolvidas na criação do sistema e na disseminação da metodologia.</comment>
+  </data>
+  <data name='Ui_28594e2a878cd767' xml:space='preserve'>
+    <value>Contacto</value>
+    <comment>Source: Contato</comment>
+  </data>
+  <data name='Ui_0fe6598d4da8d7b9' xml:space='preserve'>
+    <value>Volver al inicio de sesión</value>
+    <comment>Source: Voltar ao login</comment>
+  </data>
+  <data name='Ui_7ca9809e4793890d' xml:space='preserve'>
+    <value>Agregar a la Red Subjetiva</value>
+    <comment>Source: Adicionar à Rede Subjetiva</comment>
+  </data>
+  <data name='Ui_2829ead6cd7127e0' xml:space='preserve'>
+    <value>La Red Subjetiva reúne las relaciones de confianza. Haga clic en los nombres de la Red Primaria que forman parte de ella; el tipo de relación ya viene de la Red Primaria.</value>
+    <comment>Source: A Rede Subjetiva reúne as relações de confiança. Clique nos nomes da Rede Primária que entram nela; o tipo de relação já vem da Rede Primária.</comment>
+  </data>
+  <data name='Ui_cf17a4d4c5dfca82' xml:space='preserve'>
+    <value>La Red Primaria todavía está vacía. Registre primero los actores en la Red Primaria.</value>
+    <comment>Source: A Rede Primária ainda está vazia. Cadastre primeiro os atores na Rede Primária.</comment>
+  </data>
+  <data name='Ui_fe327d1b90a5f9dc' xml:space='preserve'>
+    <value>Todos los actores de la Red Primaria ya están en la Red Subjetiva.</value>
+    <comment>Source: Todos os atores da Rede Primária já estão na Rede Subjetiva.</comment>
+  </data>
+  <data name='Ui_f5abc6e366550204' xml:space='preserve'>
+    <value>Abrir Red Primaria</value>
+    <comment>Source: Abrir Rede Primária</comment>
+  </data>
+  <data name='Ui_ecc5dd87f2fd2a99' xml:space='preserve'>
+    <value>Elegir de la Red Primaria</value>
+    <comment>Source: Escolher da Rede Primária</comment>
+  </data>
+  <data name='Ui_8183d35f0c8c9190' xml:space='preserve'>
+    <value>Tipo de relación (de la Red Primaria)</value>
+    <comment>Source: Tipo de Relação (da Rede Primária)</comment>
+  </data>
+  <data name='Ui_c6c8129deff12cab' xml:space='preserve'>
+    <value>fuera de la Red Primaria</value>
+    <comment>Source: fora da Rede Primária</comment>
+  </data>
+  <data name='Ui_7c44bcf2552e8ef3' xml:space='preserve'>
+    <value>Actores de la Red Primaria</value>
+    <comment>Source: Atores da Rede Primária</comment>
+  </data>
+  <data name='Ui_cd1c1046b929815c' xml:space='preserve'>
+    <value>Agregar 1 actor</value>
+    <comment>Source: Adicionar 1 ator</comment>
+  </data>
+  <data name='Ui_a403b9a56db2a5e5' xml:space='preserve'>
+    <value>Ver lista de personas</value>
+    <comment>Source: Ver lista de pessoas</comment>
+  </data>
+  <data name='Ui_28551e1d9754ed29' xml:space='preserve'>
+    <value>Ver quiénes son las personas con ficha de primer contacto</value>
+    <comment>Source: Ver quem são as pessoas com ficha de primeiro contato</comment>
+  </data>
+  <data name='Ui_032bad8645d2e97c' xml:space='preserve'>
+    <value>Personas con ficha de primer contacto</value>
+    <comment>Source: Pessoas com ficha de primeiro contato</comment>
+  </data>
+  <data name='Ui_a4e48a92cde47a5f' xml:space='preserve'>
+    <value>Rol social</value>
+    <comment>Source: Papel social</comment>
+  </data>
+  <data name='Ui_d2ed96be1048ef09' xml:space='preserve'>
+    <value>Cómo se estableció</value>
+    <comment>Source: Como se estabeleceu</comment>
+  </data>
+  <data name='Ui_233e869eae9bda90' xml:space='preserve'>
+    <value>Fecha del contacto</value>
+    <comment>Source: Data do contato</comment>
+  </data>
+  <data name='Ui_cf7d46ded085ce31' xml:space='preserve'>
+    <value>Situación</value>
+    <comment>Source: Situação</comment>
+  </data>
+  <data name='Ui_7d896165955066e2' xml:space='preserve'>
+    <value>Abrir ficha</value>
+    <comment>Source: Abrir ficha</comment>
+  </data>
+  <data name='Ui_beb02e2f4f070390' xml:space='preserve'>
+    <value>En Actores, abra el actor y haga clic en Red Primaria. Use Agregar, elija la comunidad, el actor y el tipo de relación. Si la persona aún no está registrada, use Registrar nuevo actor: al guardar, vuelve seleccionada. En la Red Subjetiva (relaciones de confianza), use Elegir de la Red Primaria y haga clic en los nombres: solo entra quien ya está en la Red Primaria, con el mismo tipo de relación. Los vínculos se guardan cuando se guarda el actor.</value>
+    <comment>Source: Em Atores, abra o ator e clique em Rede Primária. Use Adicionar, escolha a comunidade, o ator e o tipo de relação. Se a pessoa ainda não estiver cadastrada, use Cadastrar novo ator: ao salvar, ela volta selecionada. Na Rede Subjetiva (relações de confiança), use Escolher da Rede Primária e clique nos nomes: só entra quem já está na Rede Primária, com o mesmo tipo de relação. Os vínculos são gravados quando o ator é salvo.</comment>
+  </data>
 </root>

@@ -146,6 +146,11 @@
                             <p><i class="fas fa-question-circle"></i> Ajuda</p>
                         </a>
                     </li>
+                    <li data-page="creditos" class="@IsActive("Creditos")">
+                        <a asp-controller="Creditos" asp-action="Index">
+                            <p><i class="fa-solid fa-award"></i> Créditos</p>
+                        </a>
+                    </li>
                     <li data-page="configuracoes" class="@IsActive("Configuracoes")">
                         <a asp-controller="Configuracoes" asp-action="Index">
                             <p><i class="fas fa-cog"></i> Configurações</p>
@@ -184,6 +189,13 @@
             const sidebar = document.getElementById("sidebar");
             const backdrop = document.getElementById("sidebarBackdrop");
             const toggleBtn = document.getElementById("sidebarToggle");
+
+            // Em telas baixas o menu rola: mantém visível a opção da página atual.
+            const itemAtivo = sidebar?.querySelector("li.active");
+            if (itemAtivo && sidebar.scrollHeight > sidebar.clientHeight) {
+                const caixa = itemAtivo.getBoundingClientRect();
+                if (caixa.bottom > sidebar.clientHeight) sidebar.scrollTop = caixa.bottom - sidebar.clientHeight + 16;
+            }
 
             // Verificação de segurança
             if (!sidebar || !backdrop || !toggleBtn) {
